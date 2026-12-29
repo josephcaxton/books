@@ -10,7 +10,7 @@ This chapter is a bridge. It is written for the architect who understands VPCs, 
 
 A large part of a GenAI system is ordinary cloud architecture, and your existing judgement applies without modification.
 
-**Networking still governs where traffic flows.** A GenAI workload runs in a VPC, uses subnets and route tables, and reaches AWS services either across the public internet or through private paths. The decision to keep inference traffic on a private path using VPC endpoints is the same class of decision you already make for any sensitive service. The fact that the service on the other end is a foundation model does not change the networking reasoning.
+**Networking still governs where traffic flows.** A GenAI workload runs in a VPC, uses subnets and route tables, and reaches AWS services either across the public internet or through private paths. The decision to keep inference traffic on a private path using VPC endpoints is the same class of decision you already make for any sensitive service. The fact that the service on the other end of a foundation model does not change the networking reasoning.
 
 **Identity still governs who may do what.** IAM roles, least privilege and short lived credentials apply directly. A component that calls a model needs a role scoped to exactly the actions it requires, no more. If anything, identity discipline matters more in GenAI, because the components you are authorising may act with a degree of autonomy.
 
